@@ -1,0 +1,36 @@
+:root {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.site-header {
+  margin-bottom: 2rem;
+}
+
+.main-nav a {
+  color: #2563eb;
+  margin-right: 1rem;
+}
+
+.footer-note {
+  margin-top: 3rem;
+  text-align: center;
+}
