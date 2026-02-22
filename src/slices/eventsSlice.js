@@ -1,5 +1,6 @@
 import { createAsyncThunk, createEntityAdapter, createSlice } from '@reduxjs/toolkit';
 import { getEventsPage } from '../api/eventsApi.js';
+import { pushToast } from './toastSlice.js';
 
 export const eventsAdapter = createEntityAdapter();
 
@@ -12,11 +13,17 @@ const initialState = eventsAdapter.getInitialState({
 
 export const fetchEventsPage = createAsyncThunk(
   'events/fetchEventsPage',
-  async ({ page, limit }, { rejectWithValue }) => {
+  async ({ page, limit }, { rejectWithValue, dispatch }) => {
     try {
       const data = await getEventsPage(page, limit);
       return data;
     } catch (error) {
+      dispatch(
+        pushToast({
+          type: 'error',
+          message: error.message || 'Не вдалося завантажити події',
+        })
+      );
       return rejectWithValue(error.message || 'Не вдалося завантажити події');
     }
   }
