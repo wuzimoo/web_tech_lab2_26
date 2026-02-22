@@ -1,0 +1,188 @@
+.event-card {
+  background-color: #fff;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+body[data-theme='dark'] .event-card {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.6);
+}
+
+.event-card h3 {
+  margin: 0;
+}
+
+.event-card p {
+  margin: 0;
+  color: #475467;
+}
+
+body[data-theme='dark'] .event-card p {
+  color: #cbd5f5;
+}
+
+.event-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn.primary {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.btn.ghost {
+  border: 1px solid #cbd5f5;
+  background-color: transparent;
+  color: #2563eb;
+}
+
+body[data-theme='dark'] .btn.ghost {
+  border-color: #475467;
+  color: #93c5fd;
+}
+
+.loader {
+  margin: 2rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+  color: #475467;
+}
+
+body[data-theme='dark'] .loader {
+  color: #cbd5f5;
+}
+
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 3px solid #cbd5f5;
+  border-top-color: #2563eb;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-state {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #991b1b;
+  display: grid;
+  gap: 0.75rem;
+}
+
+body[data-theme='dark'] .error-state {
+  background-color: #4c0519;
+  border-color: #881337;
+  color: #fecdd3;
+}
+
+.skeleton {
+  border-radius: 1rem;
+  padding: 1rem;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+body[data-theme='dark'] .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 37%, #1e293b 63%);
+}
+
+.skeleton-card {
+  min-height: 140px;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.skeleton-card .line {
+  height: 12px;
+  border-radius: 999px;
+  background-color: rgba(148, 163, 184, 0.4);
+}
+
+.skeleton-card .line.short {
+  width: 60%;
+}
+
+.skeleton-list {
+  min-height: 80px;
+  display: grid;
+  gap: 0.4rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.toast-host {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  z-index: 999;
+}
+
+.toast {
+  min-width: 240px;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+}
+
+.toast button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.toast.info {
+  background-color: #0284c7;
+}
+
+.toast.error {
+  background-color: #dc2626;
+}
+
+.toast.success {
+  background-color: #059669;
+}

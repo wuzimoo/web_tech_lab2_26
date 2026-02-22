@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Home from './routes/Home.jsx';
 import Participants from './routes/Participants.jsx';
@@ -13,9 +13,6 @@ function App() {
         <Route path="/participants/:eventId" element={<Participants />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <footer className="footer-note">
-        <Link to="/">Повернутися на головну</Link>
-      </footer>
     </div>
   );
 }
